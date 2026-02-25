@@ -1,0 +1,11 @@
+<div class="flex items-center w-full gap-3 py-3">
+    <span>Items per page: 20</span>
+    <div class="text-sm">
+        {{(pageNumber() - 1) * 20 + 1}} - {{lastItemIndex()}} of {{totalCount()}}
+    </div>
+
+    <div class="join grid grid-cols-2">
+    <button class="join-item btn btn-outline" [disabled]="pageNumber() === 1" (click)="onPageChange(pageNumber() - 1)">Previous page</button>
+    <button class="join-item btn btn-outline" [disabled]="pageNumber() >= totalPages()" (click)="onPageChange(pageNumber() + 1)">Next</button>
+    </div>
+</div>

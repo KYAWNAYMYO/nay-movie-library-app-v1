@@ -1,0 +1,32 @@
+@if (paginatedMovies()?.page; as pageNumber ) {
+    <div class="flex flex-col w-full">
+        <div class="grid grid-cols-5 gap-6">
+                @if (paginatedMovies()?.results; as movies) {
+                    @for (movie of movies; track $index) {
+                        <div class="card cursor-pointer transition-all duration-300 ease-in-out 
+                        transform hover:-translate-y-2 relative">
+                        <img 
+                            src="{{imageUrl}}{{movie.poster_path}}"
+                            alt="{{movie?.original_title}}" 
+                            image class="rounded-lg">
+                        </div> 
+                    }
+                }
+        </div>
+        <div class="flex justify-between">
+         @if (paginatedMovies()?.total_results; as totalCount ) {
+            @if (paginatedMovies()?.total_pages; as totalPages) {
+            <app-paginator
+                [pageNumber]="pageNumber"
+                [totalCount]="totalCount"
+                [totalPages]="totalPages"                    
+                (pageChange)="onPageChange($event)"
+            >
+            </app-paginator>
+            }
+         }
+        </div>
+    </div>
+} @else {
+    <p>No record found! Please check the availability of TMDB service.</p>
+}
