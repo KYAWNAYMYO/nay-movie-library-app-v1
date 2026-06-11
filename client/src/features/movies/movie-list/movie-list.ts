@@ -24,9 +24,9 @@ export class MovieList implements OnInit {
       this.discoveredBy.set(params.get('discoveredBy'));
     }) */
 
-    const filters = localStorage.getItem('filters');
-    if(filters) {
-      this.movieParams = JSON.parse(filters);
+    const movieFilters = localStorage.getItem('movieFilters');
+    if(movieFilters) {
+      this.movieParams = JSON.parse(movieFilters);
     }
   }
 
@@ -44,7 +44,7 @@ export class MovieList implements OnInit {
   }
 
   onPageChange(event: {pageNumber: number, pageSize: number}) {
-    this.movieParams.pageNumber = event.pageNumber;
+    this.movieParams.PageNumber = event.pageNumber;
     this.loadMovies();
   }
 

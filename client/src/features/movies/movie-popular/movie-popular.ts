@@ -19,9 +19,9 @@ export class MoviePopular implements OnInit {
   protected imageUrl = environment.tmdbImageUrl;
 
   constructor() {
-    const filters = localStorage.getItem('filters');
-    if(filters) {
-      this.movieParams = JSON.parse(filters);
+    const movieFilters = localStorage.getItem('movieFilters');
+    if(movieFilters) {
+      this.movieParams = JSON.parse(movieFilters);
     }    
   }
 
@@ -30,7 +30,7 @@ export class MoviePopular implements OnInit {
   }
 
   loadMovies() {
-    this.movieParams.moviefilter = 'popular';
+    this.movieParams.MovieFilter = 'popular';
     this.movieListService.getMovies(this.movieParams).subscribe({
       next: result => {
         this.paginatedMovies.set(result);
@@ -39,7 +39,7 @@ export class MoviePopular implements OnInit {
   }
 
   onPageChange(event: {pageNumber: number, pageSize: number}) {
-    this.movieParams.pageNumber = event.pageNumber;
+    this.movieParams.PageNumber = event.pageNumber;
     this.loadMovies();
   }
 

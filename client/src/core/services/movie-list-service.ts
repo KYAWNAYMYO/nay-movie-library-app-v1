@@ -16,13 +16,13 @@ export class MovieListService {
   getMovies(movieParams: MovieParams) {
     let params = new HttpParams();
 
-    params = params.append('pageNumber', movieParams.pageNumber);
-    if(movieParams.moviefilter) params = params.append('moviefilter', movieParams.moviefilter)
-    console.log('Movie filter by: ', movieParams.moviefilter)
+    params = params.append('PageNumber', movieParams.PageNumber);
+    if(movieParams.MovieFilter) params = params.append('MovieFilter', movieParams.MovieFilter)
+    console.log('Movie filter by: ', movieParams.MovieFilter)
 
     return this.http.get<Movie>(this.baseUrl + 'movie', {params}).pipe(
       tap(() => {
-        localStorage.setItem('filters',JSON.stringify(movieParams))
+        localStorage.setItem('movieFilters',JSON.stringify(movieParams))
       })
     )
   }

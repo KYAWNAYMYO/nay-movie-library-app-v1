@@ -18,12 +18,19 @@ export class MovieToprated implements OnInit {
   protected movieParams = new MovieParams();
   protected imageUrl = environment.tmdbImageUrl;
 
+  constructor() {
+    const movieFilters = localStorage.getItem('movieFilters');
+    if(movieFilters) {
+      this.movieParams = JSON.parse(movieFilters);
+    }   
+  }
+
   ngOnInit(): void {
     this.loadMovies();
   } 
 
   loadMovies() {
-    this.movieParams.moviefilter = 'top_rated';
+    this.movieParams.MovieFilter = 'top_rated';
     this.movieListService.getMovies(this.movieParams).subscribe({
       next: result => {
         this.paginatedMovies.set(result);
@@ -32,7 +39,7 @@ export class MovieToprated implements OnInit {
   }
 
   onPageChange(event: {pageNumber: number, pageSize: number}) {
-    this.movieParams.pageNumber = event.pageNumber;
+    this.movieParams.PageNumber = event.pageNumber;
     this.loadMovies();
   }
 

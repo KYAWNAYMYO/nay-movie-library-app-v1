@@ -33,5 +33,5 @@ public class AppUser
 
     //Navigation property
     [JsonIgnore]
-    public Members Members { get; set; } = null!;
+    public Members Member { get; set; } = null!;
 }

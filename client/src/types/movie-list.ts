@@ -23,6 +23,6 @@ export type Result = {
 }
 
 export class MovieParams {
-    moviefilter = 'now_playing';
-    pageNumber = 1;
+    MovieFilter = 'now_playing';
+    PageNumber = 1;
 }
